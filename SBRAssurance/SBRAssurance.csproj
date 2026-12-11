@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <RootNamespace>SBRAssurance</RootNamespace>
+    <AssemblyName>SBRAssurance</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <Version>2.0.0</Version>
+    <Product>OpenSBR.SBRAssurance</Product>
+    <Description>Basic user interface for OpenSBR.Xades</Description>
+    <Copyright>Copyright © OpenSBR.org 2017-2026</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\SBRAssurance.Core\SBRAssurance.Core.csproj" />
+    <ProjectReference Include="..\OpenSBR\Xades\OpenSBR.Xades.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="Settings.xml" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Local copies of the signature policies; their digests are pinned in Settings.xml -->
+    <None Update="Policies\*.xml" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

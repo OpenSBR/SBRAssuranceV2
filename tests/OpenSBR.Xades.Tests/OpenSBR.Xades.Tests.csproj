@@ -1,0 +1,39 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    Baseline tests, first run on .NET Framework 4.6.2 against the unchanged library (commit cb560ca) to capture
+    behaviour before the .NET 10 migration. The same tests, golden files included, must pass on .NET 10.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>OpenSBR.Xades.Tests</RootNamespace>
+    <!-- The library and SBRAssurance.Core predate nullable reference types -->
+    <NoWarn>$(NoWarn);CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8619;CS8625</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
+    <PackageReference Include="xunit" Version="2.9.3" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.8.2">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\OpenSBR\Xades\OpenSBR.Xades.csproj" />
+    <ProjectReference Include="..\..\SBRAssurance.Core\SBRAssurance.Core.csproj" />
+    <ProjectReference Include="..\..\SBRAssurance.Cli\SBRAssurance.Cli.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Settings.Load() reads Settings.xml from the application base directory -->
+    <None Include="..\..\SBRAssurance\Settings.xml" Link="Settings.xml" CopyToOutputDirectory="PreserveNewest" />
+    <!-- The policy files Settings.xml refers to (relative to Settings.xml) -->
+    <None Include="..\..\SBRAssurance\Policies\*.xml" Link="Policies\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>

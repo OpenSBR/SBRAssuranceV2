@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    UI-free logic of the SBRAssurance app (settings, signature policies, transform sets, file entries, output sets).
+    Split from the WPF project so that it can be tested without a UI. Namespaces are unchanged (SBRAssurance, SBRAssurance.Model).
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <RootNamespace>SBRAssurance</RootNamespace>
+    <AssemblyName>SBRAssurance.Core</AssemblyName>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+
+    <Version>2.0.0</Version>
+    <Product>OpenSBR.SBRAssurance</Product>
+    <Description>UI-free logic of the SBRAssurance tool</Description>
+    <Copyright>Copyright © OpenSBR.org 2017-2026</Copyright>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\OpenSBR\Xades\OpenSBR.Xades.csproj" />
+  </ItemGroup>
+
+</Project>

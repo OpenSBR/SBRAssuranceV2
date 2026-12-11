@@ -1,0 +1,17 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+    <Platform Name="x86" />
+  </Configurations>
+  <Folder Name="/tests/">
+    <Project Path="tests/OpenSBR.Xades.Tests/OpenSBR.Xades.Tests.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/TestCertificateGenerator/TestCertificateGenerator.csproj" />
+  </Folder>
+  <Project Path="OpenSBR/Xades/OpenSBR.Xades.csproj" />
+  <Project Path="SBRAssurance.Cli/SBRAssurance.Cli.csproj" />
+  <Project Path="SBRAssurance.Core/SBRAssurance.Core.csproj" />
+  <Project Path="SBRAssurance/SBRAssurance.csproj" />
+</Solution>
