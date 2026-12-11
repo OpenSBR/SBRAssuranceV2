@@ -11,7 +11,7 @@
     <Nullable>disable</Nullable>
     <ImplicitUsings>disable</ImplicitUsings>
 
-    <Version>2.0.0</Version>
+    <Version>2.1.0</Version>
     <Product>OpenSBR.SBRAssurance</Product>
     <Description>UI-free logic of the SBRAssurance tool</Description>
     <Copyright>Copyright © OpenSBR.org 2017-2026</Copyright>
